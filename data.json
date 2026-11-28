@@ -393,10 +393,10 @@
           "order": 3,
           "category": "Logistics",
           "owner": "Unassigned",
-          "name": "New Spot One",
-          "notes": "(38.5704756, -92.8052919)",
+          "name": "Sat Eve One",
+          "notes": "(38.5716754, -92.8051025)",
           "status": "pending",
-          "updatedAt": 1795870099758
+          "updatedAt": 1795899023559
         },
         {
           "id": "1795830977585",
