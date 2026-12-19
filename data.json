@@ -414,7 +414,18 @@
       "id": "1797635951747",
       "name": "Thomas Hill Reservoir",
       "updatedAt": 1797635951747,
-      "items": []
+      "items": [
+        {
+          "id": "1797688001790",
+          "order": 1,
+          "category": "Logistics",
+          "owner": "Unassigned",
+          "name": "Thomas Hill Boat Ramp stop 1",
+          "notes": "39°34'31.2\"N 92°39'04.0\"W",
+          "status": "pending",
+          "updatedAt": 1797688001790
+        }
+      ]
     }
   ]
 }
