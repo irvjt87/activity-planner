@@ -434,6 +434,16 @@
           "notes": "39°37'25.9\"N 92°37'55.7\"W",
           "status": "pending",
           "updatedAt": 1797688298678
+        },
+        {
+          "id": "1797688401758",
+          "order": 3,
+          "category": "Logistics",
+          "owner": "Unassigned",
+          "name": "Parking Lot J stop 3",
+          "notes": "39°38'32.6\"N 92°37'25.9\"W",
+          "status": "pending",
+          "updatedAt": 1797688401758
         }
       ]
     }
