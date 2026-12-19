@@ -454,6 +454,16 @@
           "notes": "39°37'24.9\"N 92°37'07.3\"W",
           "status": "pending",
           "updatedAt": 1797689473541
+        },
+        {
+          "id": "1797689683161",
+          "order": 5,
+          "category": "Logistics",
+          "owner": "Unassigned",
+          "name": "Lot D stop 5",
+          "notes": "39°35'38.4\"N 92°37'20.9\"W",
+          "status": "pending",
+          "updatedAt": 1797689683162
         }
       ]
     }
