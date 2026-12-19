@@ -444,6 +444,16 @@
           "notes": "39°38'32.6\"N 92°37'25.9\"W",
           "status": "pending",
           "updatedAt": 1797688401758
+        },
+        {
+          "id": "1797689473541",
+          "order": 4,
+          "category": "Logistics",
+          "owner": "Unassigned",
+          "name": "Lot G stop 4",
+          "notes": "39°37'24.9\"N 92°37'07.3\"W",
+          "status": "pending",
+          "updatedAt": 1797689473541
         }
       ]
     }
