@@ -422,8 +422,18 @@
           "owner": "Unassigned",
           "name": "Thomas Hill Boat Ramp stop 1",
           "notes": "39°34'31.2\"N 92°39'04.0\"W",
-          "status": "done",
-          "updatedAt": 1797688005614
+          "status": "pending",
+          "updatedAt": 1797688006410
+        },
+        {
+          "id": "1797688298678",
+          "order": 2,
+          "category": "Logistics",
+          "owner": "Unassigned",
+          "name": "Parking Lot H stop 2",
+          "notes": "39°37'25.9\"N 92°37'55.7\"W",
+          "status": "pending",
+          "updatedAt": 1797688298678
         }
       ]
     }
