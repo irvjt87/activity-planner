@@ -474,6 +474,16 @@
           "notes": "39°35'28.6\"N 92°37'31.7\"W",
           "status": "pending",
           "updatedAt": 1797689741258
+        },
+        {
+          "id": "1797689774900",
+          "order": 7,
+          "category": "Logistics",
+          "owner": "Unassigned",
+          "name": "Lot A stop 7",
+          "notes": "39°34'48.9\"N 92°36'59.4\"W",
+          "status": "pending",
+          "updatedAt": 1797689774900
         }
       ]
     }
