@@ -482,8 +482,8 @@
           "owner": "Unassigned",
           "name": "Lot A stop 7",
           "notes": "39°34'48.9\"N 92°36'59.4\"W",
-          "status": "pending",
-          "updatedAt": 1797689774900
+          "status": "done",
+          "updatedAt": 1798307682617
         }
       ]
     }
