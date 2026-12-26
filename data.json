@@ -472,8 +472,8 @@
           "owner": "Unassigned",
           "name": "Lot I stop 6",
           "notes": "39°35'28.6\"N 92°37'31.7\"W",
-          "status": "pending",
-          "updatedAt": 1797689741258
+          "status": "done",
+          "updatedAt": 1798307628796
         },
         {
           "id": "1797689774900",
