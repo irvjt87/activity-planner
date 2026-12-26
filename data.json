@@ -462,8 +462,8 @@
           "owner": "Unassigned",
           "name": "Lot D stop 5",
           "notes": "39°35'38.4\"N 92°37'20.9\"W",
-          "status": "pending",
-          "updatedAt": 1797689683162
+          "status": "done",
+          "updatedAt": 1798307627014
         },
         {
           "id": "1797689741258",
