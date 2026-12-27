@@ -162,6 +162,16 @@
     function utf8_to_b64(str) { return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (m, p1) => String.fromCharCode('0x' + p1))); }
     function b64_to_utf8(str) { return decodeURIComponent(Array.prototype.map.call(atob(str), c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')); }
 
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchMasterData() {
       if (!config.token) {
         document.getElementById('syncStatus').innerText = 'GitHub Sync: Unconfigured (Tap Setup)';
@@ -171,9 +181,10 @@
       document.getElementById('syncStatus').innerText = 'GitHub Sync: Syncing...';
 
       try {
-        const res = await fetch(`https://api.github.com/repos/${config.owner}/${config.repo}/contents/${config.path}`, {
-          headers: { 'Authorization': `Bearer ${config.token}`, 'Accept': 'application/vnd.github.v3+json' }
-        });
+        const res = await fetchWithTimeout(
+          `https://api.github.com/repos/${config.owner}/${config.repo}/contents/${config.path}`,
+          { headers: { 'Authorization': `Bearer ${config.token}`, 'Accept': 'application/vnd.github.v3+json' } }
+        );
 
         if (!res.ok) throw new Error('Network error');
 
@@ -182,7 +193,7 @@
         const remoteContent = JSON.parse(b64_to_utf8(data.content));
 
         if (hasOfflineEdits) {
-          if (confirm("Offline edits found. Overwrite online master version with this iPad's version now?")) {
+          if (confirm("Offline edits found. Overwrite online master version with this device's version now?")) {
             await pushToMaster(appData);
           } else {
             appData = remoteContent;
@@ -197,7 +208,9 @@
 
         document.getElementById('syncStatus').innerText = 'GitHub Sync: Master Online';
       } catch (e) {
-        document.getElementById('syncStatus').innerText = 'GitHub Sync: Offline Mode';
+        document.getElementById('syncStatus').innerText = hasOfflineEdits
+          ? 'GitHub Sync: Offline (Edits Pending)'
+          : 'GitHub Sync: Offline Mode';
       }
     }
 
@@ -420,10 +433,14 @@
         `;
       }).join('');
     }
+    
+        if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
     window.addEventListener('online', fetchMasterData);
-    if (!config.token) configureGitHub(); else fetchMasterData();
     render();
+    if (!config.token) configureGitHub(); else fetchMasterData();
   </script>
 </body>
 </html>
